@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - EduLearn</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <meta name="description" content="Admin dashboard for managing courses, students, and monitoring platform statistics.">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">EduLearn Admin</a>
+                <nav class="nav">
+                    <a href="index.html">View Site</a>
+                    <a href="admin.html">Dashboard</a>
+                    <a href="admin-students.html">Students</a>
+                    <a href="admin-courses.html">Courses</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section style="background: white; padding: 2rem 0; border-bottom: 1px solid #dee2e6;">
+        <div class="container">
+            <h1>Admin Dashboard</h1>
+            <p>Monitor platform performance and manage your online learning platform.</p>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="container" style="padding: 2rem 1rem;">
+        <div id="admin-stats">
+            <!-- Statistics will be loaded dynamically -->
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section style="background: #f8f9fa; padding: 2rem 0;">
+        <div class="container">
+            <h2 class="text-center mb-4">Quick Actions</h2>
+            <div class="grid grid-2">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3>Manage Students</h3>
+                        <p>View and manage student accounts, progress, and enrollments.</p>
+                        <a href="admin-students.html" class="btn">Manage Students</a>
+                    </div>
+                </div>
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3>Manage Courses</h3>
+                        <p>Create, edit, and organize course content and materials.</p>
+                        <a href="admin-courses.html" class="btn">Manage Courses</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Activity -->
+    <section class="container" style="padding: 2rem 1rem;">
+        <div class="card">
+            <div class="card-header">
+                <h2>Recent Activity</h2>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Action</th>
+                                <th>Course</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>John Doe</td>
+                                <td>Completed Module</td>
+                                <td>Web Development Fundamentals</td>
+                                <td>2 hours ago</td>
+                            </tr>
+                            <tr>
+                                <td>Jane Smith</td>
+                                <td>Started Course</td>
+                                <td>JavaScript for Beginners</td>
+                                <td>4 hours ago</td>
+                            </tr>
+                            <tr>
+                                <td>Alex Reyes</td>
+                                <td>Completed Quiz</td>
+                                <td>CSS Styling Mastery</td>
+                                <td>6 hours ago</td>
+                            </tr>
+                            <tr>
+                                <td>Maria Garcia</td>
+                                <td>Enrolled in Course</td>
+                                <td>React Development</td>
+                                <td>1 day ago</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EduLearn. All rights reserved. | <a href="index.html" style="color: white;">Back to Site</a></p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

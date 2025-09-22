@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details - EduLearn</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <meta name="description" content="Learn more about this course, including curriculum, instructor details, and enrollment information.">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">EduLearn</a>
+                <nav class="nav">
+                    <a href="index.html">Home</a>
+                    <a href="courses.html">Courses</a>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="login.html">Login</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Course Header -->
+    <section style="background: white; padding: 2rem 0;">
+        <div class="container">
+            <div class="grid grid-2" style="gap: 2rem; align-items: center;">
+                <div>
+                    <h1 id="course-title">Course Title</h1>
+                    <p class="course-instructor" id="course-instructor">by Instructor Name</p>
+                    <div id="course-meta">
+                        <!-- Course meta information will be loaded here -->
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="course-thumbnail" style="height: 300px; margin-bottom: 1rem;">
+                        Course Thumbnail
+                    </div>
+                    <a href="#" id="start-course-btn" class="btn">Start Course</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Description -->
+    <section style="background: #f8f9fa; padding: 2rem 0;">
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h2>About This Course</h2>
+                </div>
+                <div class="card-body">
+                    <p id="course-description">Course description will be loaded here.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Modules -->
+    <section class="container" style="padding: 2rem 1rem;">
+        <h2 class="mb-4">Course Modules</h2>
+        <div id="modules-container">
+            <!-- Modules will be loaded dynamically -->
+        </div>
+    </section>
+
+    <!-- What You'll Learn -->
+    <section style="background: white; padding: 2rem 0;">
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h2>What You'll Learn</h2>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-2">
+                        <ul>
+                            <li>Master fundamental concepts and principles</li>
+                            <li>Build practical, real-world projects</li>
+                            <li>Develop problem-solving skills</li>
+                        </ul>
+                        <ul>
+                            <li>Learn from industry experts</li>
+                            <li>Get hands-on experience</li>
+                            <li>Earn a certificate of completion</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EduLearn. All rights reserved. | <a href="admin.html" style="color: white;">Admin Panel</a></p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

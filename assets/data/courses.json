@@ -1,0 +1,525 @@
+{
+  "courses": [
+    {
+      "id": 1,
+      "title": "Web Development Fundamentals",
+      "instructor": "Sarah Johnson",
+      "description": "Learn the basics of HTML, CSS, and JavaScript to build modern websites. Perfect for beginners who want to start their journey in web development. This comprehensive course covers everything from basic HTML structure to responsive design principles.",
+      "thumbnail": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&h=300&fit=crop",
+      "duration": "8 weeks",
+      "level": "Beginner",
+      "rating": 4.8,
+      "students": 1250,
+      "price": 99,
+      "category": "Web Development",
+      "featured": true,
+      "modules": [
+        {
+          "id": 1,
+          "title": "Introduction to Web Development",
+          "steps": [
+            {
+              "id": 1,
+              "type": "description",
+              "title": "Welcome to Web Development",
+              "content": "In this module, you'll learn the fundamental concepts of web development, including how websites work, the role of HTML, CSS, and JavaScript, and the modern web development ecosystem."
+            },
+            {
+              "id": 2,
+              "type": "video",
+              "title": "How Websites Work",
+              "content": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+              "duration": "15:30"
+            },
+            {
+              "id": 3,
+              "type": "text",
+              "title": "Web Development Tools",
+              "content": "Modern web development requires several essential tools: text editors (VS Code, Sublime Text), browsers with developer tools, version control systems (Git), and package managers (npm). These tools help streamline the development process and make coding more efficient."
+            },
+            {
+              "id": 4,
+              "type": "quiz",
+              "title": "Web Development Basics Quiz",
+              "questions": [
+                {
+                  "id": 1,
+                  "question": "What does HTML stand for?",
+                  "options": [
+                    "HyperText Markup Language",
+                    "High Tech Modern Language",
+                    "Home Tool Markup Language",
+                    "Hyperlink and Text Markup Language"
+                  ],
+                  "correct": 0
+                },
+                {
+                  "id": 2,
+                  "question": "Which language is used for styling web pages?",
+                  "options": [
+                    "HTML",
+                    "JavaScript",
+                    "CSS",
+                    "Python"
+                  ],
+                  "correct": 2
+                },
+                {
+                  "id": 3,
+                  "question": "What does CSS stand for?",
+                  "options": [
+                    "Computer Style Sheets",
+                    "Creative Style Sheets",
+                    "Cascading Style Sheets",
+                    "Colorful Style Sheets"
+                  ],
+                  "correct": 2
+                },
+                {
+                  "id": 4,
+                  "question": "Which HTML tag is used to create a hyperlink?",
+                  "options": [
+                    "<link>",
+                    "<a>",
+                    "<href>",
+                    "<url>"
+                  ],
+                  "correct": 1
+                },
+                {
+                  "id": 5,
+                  "question": "What is the purpose of JavaScript in web development?",
+                  "options": [
+                    "To style web pages",
+                    "To structure web content",
+                    "To add interactivity and dynamic behavior",
+                    "To create databases"
+                  ],
+                  "correct": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "title": "HTML Fundamentals",
+          "steps": [
+            {
+              "id": 1,
+              "type": "description",
+              "title": "Understanding HTML Structure",
+              "content": "HTML (HyperText Markup Language) is the foundation of every web page. In this module, you'll learn about HTML elements, attributes, semantic markup, and how to create well-structured web pages."
+            },
+            {
+              "id": 2,
+              "type": "video",
+              "title": "HTML Elements and Tags",
+              "content": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+              "duration": "18:45"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "JavaScript for Beginners",
+      "instructor": "Mike Chen",
+      "description": "Master JavaScript programming from scratch. Learn variables, functions, objects, and DOM manipulation to create interactive web experiences. This course provides hands-on practice with real-world examples and projects.",
+      "thumbnail": "https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?w=400&h=300&fit=crop",
+      "duration": "6 weeks",
+      "level": "Beginner",
+      "rating": 4.9,
+      "students": 2100,
+      "price": 129,
+      "category": "Programming",
+      "featured": true,
+      "modules": [
+        {
+          "id": 1,
+          "title": "JavaScript Basics",
+          "steps": [
+            {
+              "id": 1,
+              "type": "description",
+              "title": "Introduction to JavaScript",
+              "content": "JavaScript is a powerful programming language that runs in web browsers. It allows you to create interactive websites, handle user input, manipulate web page content, and communicate with servers."
+            },
+            {
+              "id": 2,
+              "type": "video",
+              "title": "Variables and Data Types",
+              "content": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+              "duration": "22:15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Python Programming Basics",
+      "instructor": "Dr. Lisa Wang",
+      "description": "Start your programming journey with Python, one of the most beginner-friendly languages. Learn syntax, data structures, and problem-solving techniques through practical exercises and mini-projects.",
+      "thumbnail": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=400&h=300&fit=crop",
+      "duration": "7 weeks",
+      "level": "Beginner",
+      "rating": 4.7,
+      "students": 1850,
+      "price": 89,
+      "category": "Programming",
+      "featured": false,
+      "modules": [
+        {
+          "id": 1,
+          "title": "Python Fundamentals",
+          "steps": [
+            {
+              "id": 1,
+              "type": "description",
+              "title": "Introduction to Python",
+              "content": "Python is a versatile programming language widely used in data science, web development, automation, and more. Its simple syntax and powerful libraries make it ideal for beginners and professionals alike."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Digital Marketing Essentials",
+      "instructor": "Jennifer Martinez",
+      "description": "Learn the fundamentals of digital marketing including SEO, social media marketing, email campaigns, and analytics. Perfect for entrepreneurs and marketing professionals looking to expand their digital presence.",
+      "thumbnail": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop",
+      "duration": "5 weeks",
+      "level": "Beginner",
+      "rating": 4.6,
+      "students": 1420,
+      "price": 79,
+      "category": "Marketing",
+      "featured": false,
+      "modules": [
+        {
+          "id": 1,
+          "title": "Digital Marketing Overview",
+          "steps": [
+            {
+              "id": 1,
+              "type": "description",
+              "title": "Introduction to Digital Marketing",
+              "content": "Digital marketing encompasses all marketing efforts that use the internet or electronic devices. Learn about the digital marketing landscape, key channels, and how to create effective digital marketing strategies."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Graphic Design Fundamentals",
+      "instructor": "Alex Thompson",
+      "description": "Master the principles of graphic design including typography, color theory, layout, and composition. Learn to use industry-standard tools like Adobe Photoshop and Illustrator to create stunning visual designs.",
+      "thumbnail": "https://images.unsplash.com/photo-1558655146-d09347e92766?w=400&h=300&fit=crop",
+      "duration": "6 weeks",
+      "level": "Beginner",
+      "rating": 4.8,
+      "students": 1680,
+      "price": 119,
+      "category": "Design",
+      "featured": false,
+      "modules": [
+        {
+          "id": 1,
+          "title": "Design Principles",
+          "steps": [
+            {
+              "id": 1,
+              "type": "description",
+              "title": "Introduction to Graphic Design",
+              "content": "Graphic design is the art and practice of planning and projecting ideas and experiences with visual and textual content. Learn the fundamental principles that guide effective design decisions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "CSS Styling Mastery",
+      "instructor": "Emily Rodriguez",
+      "description": "Learn advanced CSS techniques including Flexbox, Grid, animations, and responsive design to create stunning web interfaces. Build modern, professional websites with cutting-edge styling techniques.",
+      "thumbnail": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop",
+      "duration": "5 weeks",
+      "level": "Intermediate",
+      "rating": 4.7,
+      "students": 980,
+      "price": 89,
+      "category": "Web Development",
+      "featured": true,
+      "modules": [
+        {
+          "id": 1,
+          "title": "CSS Layout Systems",
+          "steps": [
+            {
+              "id": 1,
+              "type": "description",
+              "title": "Modern CSS Layout",
+              "content": "Modern CSS provides powerful layout systems like Flexbox and Grid that make it easier to create complex, responsive layouts. These tools have revolutionized how we approach web design."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "React Development",
+      "instructor": "David Kim",
+      "description": "Build modern web applications with React. Learn components, hooks, state management, and best practices for scalable frontend development. Create interactive user interfaces with the most popular JavaScript library.",
+      "thumbnail": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=300&fit=crop",
+      "duration": "10 weeks",
+      "level": "Intermediate",
+      "rating": 4.9,
+      "students": 1850,
+      "price": 199,
+      "category": "Web Development",
+      "featured": false,
+      "modules": [
+        {
+          "id": 1,
+          "title": "React Components",
+          "steps": [
+            {
+              "id": 1,
+              "type": "description",
+              "title": "Understanding React",
+              "content": "React is a JavaScript library for building user interfaces. It uses a component-based architecture where UI is broken down into reusable pieces, making development more efficient and maintainable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Node.js Backend Development",
+      "instructor": "Ryan O'Connor",
+      "description": "Learn to build robust server-side applications with Node.js. Master Express.js, database integration, authentication, and API development. Create scalable backend systems for modern web applications.",
+      "thumbnail": "https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=400&h=300&fit=crop",
+      "duration": "8 weeks",
+      "level": "Intermediate",
+      "rating": 4.8,
+      "students": 1320,
+      "price": 179,
+      "category": "Web Development",
+      "featured": false,
+      "modules": [
+        {
+          "id": 1,
+          "title": "Node.js Fundamentals",
+          "steps": [
+            {
+              "id": 1,
+              "type": "description",
+              "title": "Introduction to Node.js",
+              "content": "Node.js is a JavaScript runtime built on Chrome's V8 JavaScript engine. It allows you to run JavaScript on the server side, enabling full-stack JavaScript development and creating fast, scalable network applications."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Data Analysis with Python",
+      "instructor": "Dr. Maria Santos",
+      "description": "Master data analysis using Python libraries like Pandas, NumPy, and Matplotlib. Learn to clean, analyze, and visualize data to extract meaningful insights. Perfect for business analysts and data enthusiasts.",
+      "thumbnail": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop",
+      "duration": "9 weeks",
+      "level": "Intermediate",
+      "rating": 4.7,
+      "students": 1560,
+      "price": 149,
+      "category": "Data Science",
+      "featured": false,
+      "modules": [
+        {
+          "id": 1,
+          "title": "Data Analysis Fundamentals",
+          "steps": [
+            {
+              "id": 1,
+              "type": "description",
+              "title": "Introduction to Data Analysis",
+              "content": "Data analysis is the process of inspecting, cleaning, transforming, and modeling data to discover useful information, draw conclusions, and support decision-making. Learn the essential tools and techniques used by data analysts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "UI/UX Design Principles",
+      "instructor": "Sophie Chen",
+      "description": "Learn user interface and user experience design principles. Master wireframing, prototyping, user research, and design systems. Create intuitive and engaging digital experiences that users love.",
+      "thumbnail": "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=300&fit=crop",
+      "duration": "7 weeks",
+      "level": "Intermediate",
+      "rating": 4.8,
+      "students": 1240,
+      "price": 139,
+      "category": "Design",
+      "featured": false,
+      "modules": [
+        {
+          "id": 1,
+          "title": "Design Thinking Process",
+          "steps": [
+            {
+              "id": 1,
+              "type": "description",
+              "title": "Introduction to UI/UX Design",
+              "content": "UI/UX design focuses on creating user-centered digital experiences. Learn the design thinking process, user research methods, and how to create interfaces that are both beautiful and functional."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Machine Learning with Python",
+      "instructor": "Dr. James Wilson",
+      "description": "Dive deep into machine learning algorithms and techniques. Learn supervised and unsupervised learning, neural networks, and model evaluation. Build intelligent systems that can learn and make predictions from data.",
+      "thumbnail": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=300&fit=crop",
+      "duration": "12 weeks",
+      "level": "Advanced",
+      "rating": 4.9,
+      "students": 890,
+      "price": 299,
+      "category": "Data Science",
+      "featured": false,
+      "modules": [
+        {
+          "id": 1,
+          "title": "Machine Learning Fundamentals",
+          "steps": [
+            {
+              "id": 1,
+              "type": "description",
+              "title": "Introduction to Machine Learning",
+              "content": "Machine learning is a subset of artificial intelligence that enables computers to learn and make decisions from data without being explicitly programmed. Learn the mathematical foundations and practical applications of ML algorithms."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Advanced React Patterns",
+      "instructor": "Michael Torres",
+      "description": "Master advanced React concepts including custom hooks, context API, performance optimization, and testing. Learn to build enterprise-grade applications with scalable architecture and best practices.",
+      "thumbnail": "https://images.unsplash.com/photo-1633356122102-3fe601e05bd2?w=400&h=300&fit=crop",
+      "duration": "8 weeks",
+      "level": "Advanced",
+      "rating": 4.8,
+      "students": 720,
+      "price": 249,
+      "category": "Web Development",
+      "featured": false,
+      "modules": [
+        {
+          "id": 1,
+          "title": "Advanced React Concepts",
+          "steps": [
+            {
+              "id": 1,
+              "type": "description",
+              "title": "Advanced React Patterns",
+              "content": "Take your React skills to the next level by learning advanced patterns, performance optimization techniques, and architectural decisions that make applications scalable and maintainable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Cloud Architecture & DevOps",
+      "instructor": "Sarah Mitchell",
+      "description": "Learn to design and deploy scalable cloud architectures using AWS, Docker, and Kubernetes. Master DevOps practices including CI/CD, infrastructure as code, and monitoring. Build production-ready systems.",
+      "thumbnail": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=300&fit=crop",
+      "duration": "10 weeks",
+      "level": "Advanced",
+      "rating": 4.7,
+      "students": 650,
+      "price": 279,
+      "category": "DevOps",
+      "featured": false,
+      "modules": [
+        {
+          "id": 1,
+          "title": "Cloud Fundamentals",
+          "steps": [
+            {
+              "id": 1,
+              "type": "description",
+              "title": "Introduction to Cloud Computing",
+              "content": "Cloud computing provides on-demand access to computing resources over the internet. Learn about cloud service models, deployment strategies, and how to architect scalable, reliable systems in the cloud."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Deep Learning & Neural Networks",
+      "instructor": "Dr. Anna Petrov",
+      "description": "Explore the cutting-edge field of deep learning. Learn about neural networks, convolutional networks, recurrent networks, and transformer architectures. Build AI models that can understand images, text, and speech.",
+      "thumbnail": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=300&fit=crop",
+      "duration": "14 weeks",
+      "level": "Advanced",
+      "rating": 4.9,
+      "students": 580,
+      "price": 349,
+      "category": "Data Science",
+      "featured": false,
+      "modules": [
+        {
+          "id": 1,
+          "title": "Neural Network Fundamentals",
+          "steps": [
+            {
+              "id": 1,
+              "type": "description",
+              "title": "Introduction to Deep Learning",
+              "content": "Deep learning is a subset of machine learning that uses neural networks with multiple layers to model and understand complex patterns in data. Learn the mathematical foundations and practical implementation of deep learning models."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Microservices Architecture",
+      "instructor": "Robert Johnson",
+      "description": "Design and implement microservices architectures for large-scale applications. Learn service discovery, API gateways, distributed systems patterns, and container orchestration. Build resilient, scalable systems.",
+      "thumbnail": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=300&fit=crop",
+      "duration": "11 weeks",
+      "level": "Advanced",
+      "rating": 4.8,
+      "students": 520,
+      "price": 299,
+      "category": "Software Architecture",
+      "featured": false,
+      "modules": [
+        {
+          "id": 1,
+          "title": "Microservices Fundamentals",
+          "steps": [
+            {
+              "id": 1,
+              "type": "description",
+              "title": "Introduction to Microservices",
+              "content": "Microservices architecture is an approach to developing software applications as a suite of small, independent services. Learn how to design, implement, and manage microservices for large-scale applications."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

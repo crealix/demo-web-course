@@ -1,0 +1,272 @@
+---
+globs: *.html
+description: HTML5 semantic structure and best practices
+---
+
+# HTML5 Best Practices
+
+## Document Structure
+
+### HTML5 Boilerplate
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Brief description of your page">
+    <meta name="keywords" content="relevant, keywords, here">
+    <meta name="author" content="Your Name">
+    
+    <title>Page Title - Site Name</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Open Graph for social sharing -->
+    <meta property="og:title" content="Page Title">
+    <meta property="og:description" content="Brief description">
+    <meta property="og:image" content="https://yoursite.com/image.jpg">
+    <meta property="og:url" content="https://yoursite.com">
+</head>
+<body>
+    <!-- Content here -->
+    
+    <!-- JavaScript at the end -->
+    <script src="js/script.js"></script>
+</body>
+</html>
+```
+
+## Semantic HTML Structure
+
+### Page Layout
+```html
+<!-- ✅ Good - Semantic HTML5 structure -->
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <h1>Main Page Heading</h1>
+            <article>
+                <h2>Article Title</h2>
+                <p>Article content...</p>
+            </article>
+        </section>
+
+        <section id="about">
+            <h2>About Section</h2>
+            <p>About content...</p>
+        </section>
+    </main>
+
+    <aside>
+        <h3>Sidebar Content</h3>
+        <p>Additional information...</p>
+    </aside>
+
+    <footer>
+        <p>&copy; 2024 Your Name. All rights reserved.</p>
+    </footer>
+</body>
+```
+
+## Accessibility Best Practices
+
+### ARIA and Semantic Elements
+```html
+<!-- ✅ Good - Accessible navigation -->
+<nav aria-label="Main navigation">
+    <ul>
+        <li><a href="#home" aria-current="page">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- ✅ Good - Accessible images -->
+<img src="images/photo.jpg" 
+     alt="Description of what's in the image" 
+     width="300" 
+     height="200">
+
+<!-- ✅ Good - Accessible forms -->
+<form>
+    <label for="email">Email Address:</label>
+    <input type="email" 
+           id="email" 
+           name="email" 
+           required 
+           aria-describedby="email-help">
+    <small id="email-help">We'll never share your email</small>
+    
+    <button type="submit">Submit</button>
+</form>
+
+<!-- ✅ Good - Skip navigation -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+```
+
+### Headings Hierarchy
+```html
+<!-- ✅ Good - Proper heading hierarchy -->
+<h1>Main Page Title</h1>
+    <h2>Section Title</h2>
+        <h3>Subsection Title</h3>
+        <h3>Another Subsection</h3>
+    <h2>Another Section</h2>
+        <h3>Subsection Title</h3>
+
+<!-- ❌ Bad - Skipping heading levels -->
+<h1>Main Title</h1>
+<h4>Don't skip levels</h4>
+```
+
+## Performance Optimization
+
+### Loading Optimization
+```html
+<!-- ✅ Good - Optimized loading -->
+<head>
+    <!-- Preload critical resources -->
+    <link rel="preload" href="css/critical.css" as="style">
+    <link rel="preload" href="fonts/main-font.woff2" as="font" type="font/woff2" crossorigin>
+    
+    <!-- DNS prefetch for external resources -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+</head>
+
+<!-- ✅ Good - Lazy loading images -->
+<img src="images/hero.jpg" alt="Hero image" loading="eager">
+<img src="images/gallery1.jpg" alt="Gallery image 1" loading="lazy">
+<img src="images/gallery2.jpg" alt="Gallery image 2" loading="lazy">
+
+<!-- ✅ Good - Async/defer scripts -->
+<script src="js/analytics.js" async></script>
+<script src="js/main.js" defer></script>
+```
+
+## Forms and Validation
+
+### Form Best Practices
+```html
+<!-- ✅ Good - Complete form structure -->
+<form action="/submit" method="POST" novalidate>
+    <fieldset>
+        <legend>Personal Information</legend>
+        
+        <div class="form-group">
+            <label for="first-name">First Name *</label>
+            <input type="text" 
+                   id="first-name" 
+                   name="firstName" 
+                   required 
+                   autocomplete="given-name">
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" 
+                   id="email" 
+                   name="email" 
+                   required 
+                   autocomplete="email"
+                   aria-describedby="email-error">
+            <div id="email-error" class="error-message" aria-live="polite"></div>
+        </div>
+        
+        <div class="form-group">
+            <fieldset>
+                <legend>Preferred Contact Method</legend>
+                <label>
+                    <input type="radio" name="contact" value="email" checked>
+                    Email
+                </label>
+                <label>
+                    <input type="radio" name="contact" value="phone">
+                    Phone
+                </label>
+            </fieldset>
+        </div>
+    </fieldset>
+    
+    <button type="submit">Submit Form</button>
+</form>
+```
+
+## GitHub Pages Considerations
+
+### File Structure
+```
+project-root/
+├── index.html          (Required - main page)
+├── about.html
+├── contact.html
+├── css/
+│   ├── styles.css
+│   └── responsive.css
+├── js/
+│   ├── main.js
+│   └── utils.js
+├── images/
+│   ├── logo.png
+│   └── gallery/
+└── _config.yml         (Optional - Jekyll config)
+```
+
+### GitHub Pages Setup
+```html
+<!-- ✅ Good - Relative paths for GitHub Pages -->
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/main.js"></script>
+<img src="images/photo.jpg" alt="Photo">
+
+<!-- ✅ Good - Internal navigation -->
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+</nav>
+```
+
+## Common HTML Patterns
+
+### Cards/Components
+```html
+<!-- ✅ Good - Card component -->
+<article class="card">
+    <img src="images/card-image.jpg" alt="Card description" class="card-image">
+    <div class="card-content">
+        <h3 class="card-title">Card Title</h3>
+        <p class="card-description">Brief description of the card content.</p>
+        <a href="details.html" class="card-link">Read More</a>
+    </div>
+</article>
+
+<!-- ✅ Good - Modal structure -->
+<div class="modal" id="example-modal" role="dialog" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h2 id="modal-title">Modal Title</h2>
+                <button type="button" class="modal-close" aria-label="Close modal">&times;</button>
+            </header>
+            <div class="modal-body">
+                <p>Modal content goes here.</p>
+            </div>
+        </div>
+    </div>
+</div>
+```

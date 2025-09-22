@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Students - EduLearn Admin</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <meta name="description" content="Manage student accounts, view progress, and monitor enrollment statistics.">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">EduLearn Admin</a>
+                <nav class="nav">
+                    <a href="index.html">View Site</a>
+                    <a href="admin.html">Dashboard</a>
+                    <a href="admin-students.html">Students</a>
+                    <a href="admin-courses.html">Courses</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section style="background: white; padding: 2rem 0; border-bottom: 1px solid #dee2e6;">
+        <div class="container">
+            <h1>Manage Students</h1>
+            <p>View and manage student accounts, progress, and enrollments.</p>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section style="background: #f8f9fa; padding: 2rem 0;">
+        <div class="container">
+            <div class="card">
+                <div class="card-body">
+                    <div class="grid grid-3" style="gap: 1rem;">
+                        <div class="form-group">
+                            <label for="course-filter" class="form-label">Filter by Course</label>
+                            <select id="course-filter" class="form-control">
+                                <option value="">All Courses</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="status-filter" class="form-label">Filter by Status</label>
+                            <select id="status-filter" class="form-control">
+                                <option value="">All Status</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="search-students" class="form-label">Search Students</label>
+                            <input type="text" id="search-students" class="form-control" placeholder="Search by name or email...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Students Table -->
+    <section class="container" style="padding: 2rem 1rem;">
+        <div class="card">
+            <div class="card-header">
+                <h2>Student List</h2>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <div id="students-table">
+                        <!-- Students table will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Progress Summary -->
+    <section style="background: #f8f9fa; padding: 2rem 0;">
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Progress Summary</h2>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-4">
+                        <div class="stat-card">
+                            <div class="stat-number">8</div>
+                            <div class="stat-label">Active Students</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">15</div>
+                            <div class="stat-label">Completed Courses</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">In Progress</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">65%</div>
+                            <div class="stat-label">Avg. Completion</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EduLearn. All rights reserved. | <a href="index.html" style="color: white;">Back to Site</a></p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

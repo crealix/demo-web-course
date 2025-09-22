@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate of Completion - EduLearn</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <meta name="description" content="Your certificate of completion for successfully finishing the course.">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">EduLearn</a>
+                <nav class="nav">
+                    <a href="index.html">Home</a>
+                    <a href="courses.html">Courses</a>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="login.html">Login</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Certificate Section -->
+    <section class="certificate-section">
+        <div class="container">
+            <div class="certificate-container">
+                <div class="certificate-border">
+                    <div class="certificate-header">
+                        <div class="certificate-logo">
+                            <h1>EduLearn</h1>
+                            <p>Online Learning Platform</p>
+                        </div>
+                        <div class="certificate-title">
+                            <h2>Certificate of Completion</h2>
+                            <p>This is to certify that</p>
+                        </div>
+                    </div>
+                    
+                    <div class="certificate-body">
+                        <div class="student-name" id="student-name">John Doe</div>
+                        <div class="certificate-text">
+                            <p>has successfully completed the course</p>
+                            <div class="course-name" id="course-name">Web Development Fundamentals</div>
+                            <p>with a score of <span class="score" id="quiz-score">100%</span></p>
+                            <p class="completion-date">Completed on <span id="completion-date">December 2024</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="certificate-footer">
+                        <div class="signature-section">
+                            <div class="signature">
+                                <div class="signature-line"></div>
+                                <p>Instructor Signature</p>
+                                <p class="instructor-name" id="instructor-name">Sarah Johnson</p>
+                            </div>
+                            <div class="signature">
+                                <div class="signature-line"></div>
+                                <p>Date</p>
+                                <p class="date" id="certificate-date">December 2024</p>
+                            </div>
+                        </div>
+                        <div class="certificate-id">
+                            <p>Certificate ID: <span id="certificate-id">EDU-2024-001</span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="certificate-actions">
+                    <button class="btn btn-primary" onclick="downloadCertificate()">Download Certificate</button>
+                    <button class="btn btn-secondary" onclick="shareCertificate()">Share Certificate</button>
+                    <a href="dashboard.html" class="btn btn-success">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Recommendations -->
+    <section class="recommendations-section">
+        <div class="container">
+            <h2 class="text-center mb-4">Continue Your Learning Journey</h2>
+            <div class="grid grid-3" id="recommended-courses">
+                <!-- Recommended courses will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EduLearn. All rights reserved. | <a href="admin.html" style="color: white;">Admin Panel</a></p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

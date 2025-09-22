@@ -1,0 +1,70 @@
+---
+alwaysApply: true
+description: Core frontend development principles for static websites
+---
+
+# Static Website Development Rules
+
+You are developing a static website using HTML, CSS, and JavaScript that will be deployed to GitHub Pages.
+
+## Core Principles
+
+- **Performance First**: Optimize for fast loading on all devices
+- **Accessibility by Default**: Ensure all content is accessible (WCAG 2.1 AA)
+- **Mobile-First**: Design and develop with mobile devices as the primary target
+- **Progressive Enhancement**: Build core functionality with HTML/CSS, enhance with JavaScript
+- **Semantic HTML**: Use proper HTML5 elements for their intended purpose
+- **Cross-Browser Compatibility**: Ensure compatibility with modern browsers
+- **GitHub Pages Ready**: Structure files for easy deployment to GitHub Pages
+
+## Code Quality Standards
+
+### General Guidelines
+- Use English for all code, comments, and documentation
+- Write self-documenting code with clear, descriptive names
+- Keep functions small and focused (max 20 lines)
+- Use meaningful variable and function names
+- Avoid magic numbers and strings - use named constants
+- Write code that tells a story
+
+### Naming Conventions
+- Use `camelCase` for variables, functions, and methods
+- Use `PascalCase` for components, classes, and types
+- Use `kebab-case` for file names and CSS classes
+- Use `SCREAMING_SNAKE_CASE` for constants
+- Use descriptive names: `isLoading`, `hasError`, `canSubmit`
+
+### File Organization
+- Keep a clean root directory structure
+- Organize CSS files in a `css/` or `styles/` folder
+- Organize JavaScript files in a `js/` or `scripts/` folder  
+- Store images in an `images/` or `assets/` folder
+- Keep HTML files in the root for GitHub Pages compatibility
+
+## Performance Guidelines
+
+- **File Size**: Keep individual files small and optimized
+- **Image Optimization**: Compress images and use appropriate formats
+- **CSS Optimization**: Minimize CSS and remove unused styles
+- **JavaScript Optimization**: Minimize JS and avoid unnecessary libraries
+- **Caching**: Leverage browser caching with proper headers
+- **Loading Speed**: Optimize for fast initial page load
+
+## Accessibility Requirements
+
+- Use semantic HTML elements
+- Provide proper ARIA labels and roles
+- Ensure keyboard navigation works everywhere
+- Maintain proper color contrast ratios (4.5:1 minimum)
+- Include alt text for images
+- Test with screen readers
+- Support reduced motion preferences
+
+## Error Handling
+
+- Implement comprehensive error boundaries
+- Provide meaningful error messages to users
+- Log errors appropriately for debugging
+- Handle network failures gracefully
+- Use proper HTTP status codes
+- Implement retry mechanisms where appropriate

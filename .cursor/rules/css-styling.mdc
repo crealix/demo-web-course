@@ -1,0 +1,421 @@
+---
+globs: *.css
+description: CSS styling guidelines for static websites
+---
+
+# CSS Styling Guidelines
+
+## Vanilla CSS Best Practices
+
+### CSS Architecture
+- Use BEM (Block Element Modifier) methodology for class naming
+- Organize CSS with logical sections and comments
+- Use CSS custom properties (variables) for consistency
+- Implement mobile-first responsive design
+- Keep specificity low and avoid !important
+
+### Performance Optimizations
+- Minimize CSS bundle size
+- Use CSS containment for performance
+- Implement critical CSS for above-the-fold content
+- Avoid deep selector nesting (max 3 levels)
+- Use CSS Grid and Flexbox for layouts
+
+## Styling Methodologies
+
+### BEM Methodology
+```css
+/* ✅ Good - BEM class naming */
+/* Block */
+.button {
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+/* Block with Modifier */
+.button--primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.button--secondary {
+  background-color: var(--color-secondary);
+  color: var(--color-dark);
+  border: 1px solid var(--color-border);
+}
+
+.button--large {
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: var(--font-size-lg);
+}
+
+.button--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Block Element */
+.card {}
+.card__header {}
+.card__title {}
+.card__content {}
+.card__footer {}
+
+/* Block Element Modifier */
+.card__title--large {
+  font-size: var(--font-size-xl);
+}
+```
+
+### CSS Organization
+```css
+/* styles.css - Organized structure */
+
+/* ==========================================================================
+   CSS Custom Properties (Variables)
+   ========================================================================== */
+:root {
+  /* Colors */
+  --color-primary: #3b82f6;
+  --color-secondary: #64748b;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-900: #111827;
+  
+  /* Typography */
+  --font-family-primary: 'Inter', sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  
+  /* Layout */
+  --max-width: 1200px;
+  --border-radius-sm: 0.25rem;
+  --border-radius-md: 0.5rem;
+  --border-radius-lg: 0.75rem;
+}
+
+/* ==========================================================================
+   Base Styles
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--color-gray-900);
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================================================
+   Layout Components
+   ========================================================================== */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+/* ==========================================================================
+   UI Components
+   ========================================================================== */
+/* Button styles here */
+/* Card styles here */
+/* Form styles here */
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+.mb-lg { margin-bottom: var(--spacing-lg); }
+```
+
+## Design System Implementation
+
+### Design Tokens
+```typescript
+// ✅ Good - Design system tokens
+export const theme = {
+  colors: {
+    primary: {
+      50: '#eff6ff',
+      100: '#dbeafe',
+      500: '#3b82f6',
+      900: '#1e3a8a',
+      main: '#3b82f6',
+      dark: '#2563eb',
+      light: '#60a5fa',
+      contrast: '#ffffff'
+    },
+    semantic: {
+      success: '#10b981',
+      warning: '#f59e0b',
+      error: '#ef4444',
+      info: '#3b82f6'
+    },
+    neutral: {
+      50: '#f9fafb',
+      100: '#f3f4f6',
+      500: '#6b7280',
+      900: '#111827'
+    }
+  },
+  typography: {
+    fonts: {
+      body: 'Inter, -apple-system, BlinkMacSystemFont, sans-serif',
+      heading: 'Inter, -apple-system, BlinkMacSystemFont, sans-serif',
+      mono: 'JetBrains Mono, Consolas, monospace'
+    },
+    sizes: {
+      xs: '0.75rem',
+      sm: '0.875rem',
+      base: '1rem',
+      lg: '1.125rem',
+      xl: '1.25rem',
+      '2xl': '1.5rem',
+      '3xl': '1.875rem'
+    },
+    weights: {
+      normal: 400,
+      medium: 500,
+      semibold: 600,
+      bold: 700
+    },
+    lineHeights: {
+      tight: 1.25,
+      normal: 1.5,
+      relaxed: 1.75
+    }
+  },
+  spacing: {
+    xs: '0.25rem',
+    sm: '0.5rem',
+    md: '1rem',
+    lg: '1.5rem',
+    xl: '2rem',
+    '2xl': '3rem'
+  },
+  borderRadius: {
+    none: '0',
+    sm: '0.25rem',
+    md: '0.5rem',
+    lg: '0.75rem',
+    full: '9999px'
+  },
+  shadows: {
+    sm: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
+    md: '0 4px 6px -1px rgb(0 0 0 / 0.1)',
+    lg: '0 10px 15px -3px rgb(0 0 0 / 0.1)',
+    xl: '0 20px 25px -5px rgb(0 0 0 / 0.1)'
+  },
+  breakpoints: {
+    sm: '640px',
+    md: '768px',
+    lg: '1024px',
+    xl: '1280px',
+    '2xl': '1536px'
+  }
+};
+```
+
+## Responsive Design
+
+### Mobile-First Approach
+```css
+/* ✅ Good - Mobile-first responsive design */
+.container {
+  /* Mobile styles (default) */
+  padding: var(--spacing-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tablet and up */
+@media (min-width: 768px) {
+  .container {
+    padding: var(--spacing-md);
+    flex-direction: row;
+    gap: var(--spacing-lg);
+  }
+}
+
+/* Desktop and up */
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+  }
+}
+```
+
+### Container Queries (Modern)
+```css
+/* ✅ Good - Container queries for component-based responsive design */
+.card {
+  container-type: inline-size;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+}
+
+@container (min-width: 300px) {
+  .card-content {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+```
+
+## Accessibility in CSS
+
+### Focus Management
+```css
+/* ✅ Good - Accessible focus styles */
+.interactive-element {
+  outline: none; /* Remove default outline */
+}
+
+.interactive-element:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-sm);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .interactive-element:focus-visible {
+    outline-width: 3px;
+  }
+}
+```
+
+### Motion and Animation
+```css
+/* ✅ Good - Respect user preferences */
+.animated-element {
+  transition: transform 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-element {
+    transition: none;
+  }
+}
+
+/* Color scheme support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1a1a1a;
+    --text: #ffffff;
+  }
+}
+```
+
+## Performance Best Practices
+
+### CSS Optimization
+- Use CSS custom properties for dynamic theming
+- Implement CSS containment for performance isolation
+- Minimize layout thrashing with `will-change` property
+- Use `content-visibility` for off-screen content
+- Optimize critical rendering path
+
+### Loading Strategies
+```css
+/* ✅ Good - Optimize font loading */
+@font-face {
+  font-family: 'Inter';
+  src: url('./fonts/inter.woff2') format('woff2');
+  font-display: swap; /* Improve loading performance */
+  font-weight: 100 900;
+}
+
+/* ✅ Good - Lazy load non-critical images */
+.lazy-image {
+  content-visibility: auto;
+  contain-intrinsic-size: 300px 200px;
+}
+```
+
+## CSS Architecture Patterns
+
+### Component-Scoped Styles
+```typescript
+// ✅ Good - Scoped styling architecture
+const ComponentStyles = {
+  Container: styled.div`
+    /* Container styles */
+  `,
+  Header: styled.header`
+    /* Header styles */
+  `,
+  Content: styled.main`
+    /* Content styles */
+  `
+};
+
+export const MyComponent = () => (
+  <ComponentStyles.Container>
+    <ComponentStyles.Header>Header</ComponentStyles.Header>
+    <ComponentStyles.Content>Content</ComponentStyles.Content>
+  </ComponentStyles.Container>
+);
+```
+
+### Utility-First CSS (Tailwind-style)
+```css
+/* ✅ Good - Utility classes for common patterns */
+.flex { display: flex; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.p-4 { padding: 1rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.text-lg { font-size: 1.125rem; }
+.font-semibold { font-weight: 600; }
+.text-gray-700 { color: #374151; }
+.bg-white { background-color: #ffffff; }
+.shadow-md { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+.rounded-lg { border-radius: 0.5rem; }
+```

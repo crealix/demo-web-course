@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Courses - EduLearn</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <meta name="description" content="Browse our complete catalog of online courses. Find the perfect course to advance your skills and career.">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">EduLearn</a>
+                <nav class="nav">
+                    <a href="index.html">Home</a>
+                    <a href="courses.html">Courses</a>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="login.html">Login</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section style="background: white; padding: 2rem 0; border-bottom: 1px solid #dee2e6;">
+        <div class="container">
+            <h1>All Courses</h1>
+            <p>Discover our comprehensive collection of courses designed to help you learn and grow.</p>
+        </div>
+    </section>
+
+    <!-- Search and Filters -->
+    <section style="background: #f8f9fa; padding: 2rem 0;">
+        <div class="container">
+            <div class="card">
+                <div class="card-body">
+                    <div class="grid grid-3" style="gap: 1rem;">
+                        <div class="form-group">
+                            <input type="text" id="search-input" class="form-control" placeholder="Search courses..." onkeyup="searchCourses()">
+                        </div>
+                        <div class="form-group">
+                            <select class="form-control" id="level-filter">
+                                <option value="">All Levels</option>
+                                <option value="Beginner">Beginner</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Advanced">Advanced</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <select class="form-control" id="category-filter">
+                                <option value="">All Categories</option>
+                                <option value="Web Development">Web Development</option>
+                                <option value="Programming">Programming</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Design">Design</option>
+                                <option value="Data Science">Data Science</option>
+                                <option value="DevOps">DevOps</option>
+                                <option value="Software Architecture">Software Architecture</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Grid -->
+    <section class="container" style="padding: 2rem 1rem;">
+        <div class="grid grid-3" id="courses-container">
+            <!-- Courses will be loaded dynamically -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EduLearn. All rights reserved. | <a href="admin.html" style="color: white;">Admin Panel</a></p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

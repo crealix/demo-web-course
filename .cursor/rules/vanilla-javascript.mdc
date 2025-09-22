@@ -1,0 +1,490 @@
+---
+globs: *.js
+description: Vanilla JavaScript best practices for static websites
+---
+
+# Vanilla JavaScript Guidelines
+
+## Modern JavaScript Best Practices
+
+### ES6+ Features
+- Use `const` and `let` instead of `var`
+- Use arrow functions for concise syntax
+- Use template literals for string interpolation
+- Use destructuring for cleaner code
+- Use modules for code organization
+
+### Code Structure
+```javascript
+// ✅ Good - Modern JavaScript patterns
+const app = {
+  // Application state
+  state: {
+    isMenuOpen: false,
+    currentPage: 'home',
+    userData: null
+  },
+
+  // Initialize application
+  init() {
+    this.bindEvents();
+    this.loadContent();
+    console.log('App initialized');
+  },
+
+  // Event listeners
+  bindEvents() {
+    // Menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    
+    menuToggle?.addEventListener('click', () => {
+      this.toggleMenu();
+    });
+
+    // Form submissions
+    const forms = document.querySelectorAll('form');
+    forms.forEach(form => {
+      form.addEventListener('submit', this.handleFormSubmit.bind(this));
+    });
+
+    // Smooth scrolling for anchor links
+    const anchorLinks = document.querySelectorAll('a[href^="#"]');
+    anchorLinks.forEach(link => {
+      link.addEventListener('click', this.handleSmoothScroll.bind(this));
+    });
+  },
+
+  // Toggle mobile menu
+  toggleMenu() {
+    const mobileMenu = document.querySelector('.mobile-menu');
+    this.state.isMenuOpen = !this.state.isMenuOpen;
+    
+    mobileMenu?.classList.toggle('is-open', this.state.isMenuOpen);
+    
+    // Update ARIA attribute
+    const menuToggle = document.querySelector('.menu-toggle');
+    menuToggle?.setAttribute('aria-expanded', this.state.isMenuOpen);
+  },
+
+  // Handle form submissions
+  handleFormSubmit(event) {
+    event.preventDefault();
+    const form = event.target;
+    const formData = new FormData(form);
+    
+    // Basic validation
+    if (!this.validateForm(form)) {
+      return;
+    }
+    
+    // Process form data
+    this.processForm(formData);
+  },
+
+  // Form validation
+  validateForm(form) {
+    const requiredFields = form.querySelectorAll('[required]');
+    let isValid = true;
+    
+    requiredFields.forEach(field => {
+      const errorElement = document.querySelector(`#${field.id}-error`);
+      
+      if (!field.value.trim()) {
+        this.showFieldError(field, 'This field is required');
+        isValid = false;
+      } else if (field.type === 'email' && !this.isValidEmail(field.value)) {
+        this.showFieldError(field, 'Please enter a valid email address');
+        isValid = false;
+      } else {
+        this.clearFieldError(field);
+      }
+    });
+    
+    return isValid;
+  },
+
+  // Email validation
+  isValidEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  },
+
+  // Show field error
+  showFieldError(field, message) {
+    const errorElement = document.querySelector(`#${field.id}-error`);
+    if (errorElement) {
+      errorElement.textContent = message;
+      errorElement.style.display = 'block';
+    }
+    field.classList.add('error');
+    field.setAttribute('aria-invalid', 'true');
+  },
+
+  // Clear field error
+  clearFieldError(field) {
+    const errorElement = document.querySelector(`#${field.id}-error`);
+    if (errorElement) {
+      errorElement.textContent = '';
+      errorElement.style.display = 'none';
+    }
+    field.classList.remove('error');
+    field.setAttribute('aria-invalid', 'false');
+  },
+
+  // Smooth scrolling
+  handleSmoothScroll(event) {
+    event.preventDefault();
+    const targetId = event.target.getAttribute('href');
+    const targetElement = document.querySelector(targetId);
+    
+    if (targetElement) {
+      targetElement.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  },
+
+  // Load dynamic content
+  async loadContent() {
+    try {
+      // Example: Load data from JSON file
+      const response = await fetch('data/content.json');
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      
+      const data = await response.json();
+      this.renderContent(data);
+    } catch (error) {
+      console.error('Failed to load content:', error);
+      this.showErrorMessage('Failed to load content. Please try again later.');
+    }
+  },
+
+  // Render dynamic content
+  renderContent(data) {
+    const container = document.querySelector('#dynamic-content');
+    if (!container || !data) return;
+    
+    const html = data.map(item => `
+      <article class="content-item">
+        <h3>${this.escapeHtml(item.title)}</h3>
+        <p>${this.escapeHtml(item.description)}</p>
+        <a href="${this.escapeHtml(item.link)}" class="read-more">Read More</a>
+      </article>
+    `).join('');
+    
+    container.innerHTML = html;
+  },
+
+  // Escape HTML to prevent XSS
+  escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  },
+
+  // Show error message
+  showErrorMessage(message) {
+    const errorContainer = document.querySelector('#error-message');
+    if (errorContainer) {
+      errorContainer.textContent = message;
+      errorContainer.style.display = 'block';
+      
+      // Auto-hide after 5 seconds
+      setTimeout(() => {
+        errorContainer.style.display = 'none';
+      }, 5000);
+    }
+  }
+};
+
+// Initialize app when DOM is loaded
+document.addEventListener('DOMContentLoaded', () => {
+  app.init();
+});
+```
+
+## DOM Manipulation Best Practices
+
+### Efficient DOM Queries
+```javascript
+// ✅ Good - Cache DOM queries
+const elements = {
+  menuToggle: document.querySelector('.menu-toggle'),
+  mobileMenu: document.querySelector('.mobile-menu'),
+  forms: document.querySelectorAll('form'),
+  scrollLinks: document.querySelectorAll('a[href^="#"]')
+};
+
+// ✅ Good - Use event delegation for dynamic content
+document.addEventListener('click', (event) => {
+  if (event.target.matches('.dynamic-button')) {
+    handleDynamicClick(event);
+  }
+});
+
+// ✅ Good - Batch DOM updates
+function updateMultipleElements(data) {
+  // Create document fragment for efficient DOM manipulation
+  const fragment = document.createDocumentFragment();
+  
+  data.forEach(item => {
+    const element = document.createElement('div');
+    element.className = 'item';
+    element.textContent = item.text;
+    fragment.appendChild(element);
+  });
+  
+  // Single DOM update
+  document.querySelector('#container').appendChild(fragment);
+}
+```
+
+## Accessibility in JavaScript
+
+### ARIA and Keyboard Support
+```javascript
+// ✅ Good - Accessible modal implementation
+class Modal {
+  constructor(modalId) {
+    this.modal = document.getElementById(modalId);
+    this.trigger = document.querySelector(`[data-modal="${modalId}"]`);
+    this.closeButton = this.modal.querySelector('.modal-close');
+    this.focusableElements = this.modal.querySelectorAll(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    this.firstFocusable = this.focusableElements[0];
+    this.lastFocusable = this.focusableElements[this.focusableElements.length - 1];
+    
+    this.init();
+  }
+
+  init() {
+    this.trigger?.addEventListener('click', () => this.open());
+    this.closeButton?.addEventListener('click', () => this.close());
+    this.modal.addEventListener('click', (e) => {
+      if (e.target === this.modal) this.close();
+    });
+    
+    // Keyboard support
+    document.addEventListener('keydown', (e) => {
+      if (this.isOpen && e.key === 'Escape') {
+        this.close();
+      }
+      if (this.isOpen && e.key === 'Tab') {
+        this.handleTabKey(e);
+      }
+    });
+  }
+
+  open() {
+    this.modal.style.display = 'block';
+    this.modal.setAttribute('aria-hidden', 'false');
+    this.isOpen = true;
+    
+    // Focus management
+    this.previousFocus = document.activeElement;
+    this.firstFocusable?.focus();
+    
+    // Prevent background scrolling
+    document.body.style.overflow = 'hidden';
+  }
+
+  close() {
+    this.modal.style.display = 'none';
+    this.modal.setAttribute('aria-hidden', 'true');
+    this.isOpen = false;
+    
+    // Restore focus
+    this.previousFocus?.focus();
+    
+    // Restore scrolling
+    document.body.style.overflow = '';
+  }
+
+  handleTabKey(e) {
+    if (e.shiftKey) {
+      if (document.activeElement === this.firstFocusable) {
+        e.preventDefault();
+        this.lastFocusable.focus();
+      }
+    } else {
+      if (document.activeElement === this.lastFocusable) {
+        e.preventDefault();
+        this.firstFocusable.focus();
+      }
+    }
+  }
+}
+
+// Initialize modals
+document.addEventListener('DOMContentLoaded', () => {
+  const modals = document.querySelectorAll('.modal');
+  modals.forEach(modal => {
+    new Modal(modal.id);
+  });
+});
+```
+
+## Performance Optimization
+
+### Lazy Loading and Intersection Observer
+```javascript
+// ✅ Good - Lazy loading images
+class LazyLoader {
+  constructor() {
+    this.images = document.querySelectorAll('img[data-src]');
+    this.observer = null;
+    this.init();
+  }
+
+  init() {
+    if ('IntersectionObserver' in window) {
+      this.observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            this.loadImage(entry.target);
+          }
+        });
+      }, {
+        rootMargin: '50px 0px',
+        threshold: 0.01
+      });
+
+      this.images.forEach(img => {
+        this.observer.observe(img);
+      });
+    } else {
+      // Fallback for older browsers
+      this.images.forEach(img => this.loadImage(img));
+    }
+  }
+
+  loadImage(img) {
+    img.src = img.dataset.src;
+    img.classList.add('loaded');
+    
+    img.addEventListener('load', () => {
+      img.classList.add('fade-in');
+    });
+    
+    if (this.observer) {
+      this.observer.unobserve(img);
+    }
+  }
+}
+
+// Initialize lazy loader
+new LazyLoader();
+```
+
+### Debouncing and Throttling
+```javascript
+// ✅ Good - Utility functions for performance
+const utils = {
+  // Debounce function - delays execution until after wait time
+  debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+      const later = () => {
+        clearTimeout(timeout);
+        func(...args);
+      };
+      clearTimeout(timeout);
+      timeout = setTimeout(later, wait);
+    };
+  },
+
+  // Throttle function - limits execution frequency
+  throttle(func, limit) {
+    let inThrottle;
+    return function executedFunction(...args) {
+      if (!inThrottle) {
+        func.apply(this, args);
+        inThrottle = true;
+        setTimeout(() => inThrottle = false, limit);
+      }
+    };
+  }
+};
+
+// Usage examples
+const searchInput = document.querySelector('#search');
+const handleSearch = utils.debounce((event) => {
+  console.log('Searching for:', event.target.value);
+  // Perform search
+}, 300);
+
+searchInput?.addEventListener('input', handleSearch);
+
+// Throttled scroll handler
+const handleScroll = utils.throttle(() => {
+  const scrolled = window.pageYOffset;
+  const header = document.querySelector('header');
+  
+  if (scrolled > 100) {
+    header?.classList.add('scrolled');
+  } else {
+    header?.classList.remove('scrolled');
+  }
+}, 100);
+
+window.addEventListener('scroll', handleScroll);
+```
+
+## Error Handling and Debugging
+
+### Robust Error Handling
+```javascript
+// ✅ Good - Comprehensive error handling
+class ErrorHandler {
+  static logError(error, context = '') {
+    console.error(`Error ${context}:`, error);
+    
+    // In production, you might send to an error tracking service
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'exception', {
+        description: error.message,
+        fatal: false
+      });
+    }
+  }
+
+  static showUserError(message) {
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'error-toast';
+    errorDiv.textContent = message;
+    errorDiv.setAttribute('role', 'alert');
+    
+    document.body.appendChild(errorDiv);
+    
+    setTimeout(() => {
+      errorDiv.remove();
+    }, 5000);
+  }
+
+  static async handleAsyncOperation(operation, context = '') {
+    try {
+      return await operation();
+    } catch (error) {
+      this.logError(error, context);
+      this.showUserError('Something went wrong. Please try again.');
+      throw error;
+    }
+  }
+}
+
+// Usage
+const fetchData = async () => {
+  return ErrorHandler.handleAsyncOperation(async () => {
+    const response = await fetch('/api/data');
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    return response.json();
+  }, 'fetching data');
+};
+```

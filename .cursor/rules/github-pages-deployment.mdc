@@ -1,0 +1,430 @@
+---
+description: GitHub Pages deployment and static website optimization
+---
+
+# GitHub Pages Deployment Guide
+
+## Repository Setup
+
+### Required File Structure
+```
+project-root/
+├── index.html              # Required - Main landing page
+├── about.html             # Additional pages
+├── contact.html
+├── css/
+│   ├── styles.css         # Main stylesheet
+│   └── responsive.css     # Responsive styles
+├── js/
+│   ├── main.js           # Main JavaScript
+│   └── utils.js          # Utility functions
+├── images/
+│   ├── favicon.ico       # Favicon
+│   ├── logo.png          # Site logo
+│   └── gallery/          # Image gallery
+├── data/                 # JSON data files (optional)
+│   └── content.json
+├── README.md             # Project documentation
+└── _config.yml           # Jekyll config (optional)
+```
+
+### GitHub Pages Configuration
+```yaml
+# _config.yml (optional Jekyll configuration)
+title: Your Site Title
+description: Brief description of your website
+baseurl: "" # Leave empty for user/org pages, or "/repository-name" for project pages
+url: "https://yourusername.github.io"
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+theme: minima
+
+# Exclude files from processing
+exclude:
+  - README.md
+  - LICENSE
+  - node_modules/
+  - .gitignore
+
+# Include files that start with underscore
+include:
+  - _pages
+```
+
+## Deployment Best Practices
+
+### HTML Optimization for GitHub Pages
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Your site description for search engines">
+    <meta name="keywords" content="relevant, keywords, for, seo">
+    <meta name="author" content="Your Name">
+    
+    <!-- Open Graph for Social Sharing -->
+    <meta property="og:title" content="Your Page Title">
+    <meta property="og:description" content="Page description">
+    <meta property="og:image" content="https://yourusername.github.io/images/og-image.jpg">
+    <meta property="og:url" content="https://yourusername.github.io">
+    <meta property="og:type" content="website">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Your Page Title">
+    <meta name="twitter:description" content="Page description">
+    <meta name="twitter:image" content="https://yourusername.github.io/images/twitter-card.jpg">
+    
+    <title>Your Page Title | Your Site Name</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="css/styles.css" as="style">
+    <link rel="preload" href="js/main.js" as="script">
+</head>
+<body>
+    <!-- Your content here -->
+    
+    <!-- Scripts at the end for better performance -->
+    <script src="js/main.js"></script>
+    
+    <!-- Google Analytics (optional) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+</body>
+</html>
+```
+
+### CSS Optimization
+```css
+/* Critical CSS - Above the fold styles */
+/* Inline this in <style> tag for faster loading */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+.header {
+    background: #333;
+    color: white;
+    padding: 1rem 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* Non-critical CSS - Load asynchronously */
+.hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+    padding: 4rem 0;
+}
+
+/* Optimize images with CSS */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Lazy loading support */
+img[data-src] {
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+img.loaded {
+    opacity: 1;
+}
+
+/* Print styles */
+@media print {
+    .no-print {
+        display: none;
+    }
+    
+    a[href]:after {
+        content: " (" attr(href) ")";
+    }
+}
+```
+
+### JavaScript Optimization
+```javascript
+// Optimize for GitHub Pages performance
+(function() {
+    'use strict';
+    
+    // Check if service workers are supported
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+            navigator.serviceWorker.register('/sw.js')
+                .then(function(registration) {
+                    console.log('SW registered: ', registration);
+                })
+                .catch(function(registrationError) {
+                    console.log('SW registration failed: ', registrationError);
+                });
+        });
+    }
+    
+    // Optimize images with Intersection Observer
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+                img.src = img.dataset.src;
+                img.classList.add('loaded');
+                observer.unobserve(img);
+            }
+        });
+    });
+    
+    // Observe all lazy images
+    document.querySelectorAll('img[data-src]').forEach(img => {
+        imageObserver.observe(img);
+    });
+    
+    // Add smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+    
+})();
+```
+
+## Performance Optimization
+
+### Service Worker for Caching
+```javascript
+// sw.js - Service Worker for offline support
+const CACHE_NAME = 'site-cache-v1';
+const urlsToCache = [
+    '/',
+    '/css/styles.css',
+    '/js/main.js',
+    '/images/logo.png',
+    '/offline.html'
+];
+
+self.addEventListener('install', function(event) {
+    event.waitUntil(
+        caches.open(CACHE_NAME)
+            .then(function(cache) {
+                return cache.addAll(urlsToCache);
+            })
+    );
+});
+
+self.addEventListener('fetch', function(event) {
+    event.respondWith(
+        caches.match(event.request)
+            .then(function(response) {
+                if (response) {
+                    return response;
+                }
+                return fetch(event.request);
+            }
+        )
+    );
+});
+```
+
+### Image Optimization
+```html
+<!-- Use appropriate image formats and sizes -->
+<picture>
+    <source srcset="images/hero-large.webp" media="(min-width: 800px)" type="image/webp">
+    <source srcset="images/hero-large.jpg" media="(min-width: 800px)">
+    <source srcset="images/hero-small.webp" type="image/webp">
+    <img src="images/hero-small.jpg" alt="Hero image" loading="lazy">
+</picture>
+
+<!-- Lazy loading with placeholder -->
+<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3C/svg%3E"
+     data-src="images/actual-image.jpg"
+     alt="Description"
+     class="lazy-image"
+     loading="lazy">
+```
+
+## SEO and Analytics
+
+### Sitemap Generation
+```xml
+<!-- sitemap.xml -->
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://yourusername.github.io/</loc>
+        <lastmod>2024-01-01</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>https://yourusername.github.io/about.html</loc>
+        <lastmod>2024-01-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://yourusername.github.io/contact.html</loc>
+        <lastmod>2024-01-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+</urlset>
+```
+
+### robots.txt
+```
+# robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://yourusername.github.io/sitemap.xml
+```
+
+## Deployment Workflow
+
+### GitHub Actions for Automated Deployment
+```yaml
+# .github/workflows/deploy.yml
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '16'
+    
+    - name: Install dependencies
+      run: npm ci
+      if: hashFiles('package-lock.json') != ''
+    
+    - name: Build and optimize
+      run: |
+        # Minify CSS
+        npx clean-css-cli -o css/styles.min.css css/styles.css
+        # Minify JavaScript
+        npx terser js/main.js -o js/main.min.js
+        # Optimize images (if using imagemin)
+        npx imagemin images/* --out-dir=images/optimized
+    
+    - name: Deploy to GitHub Pages
+      uses: peaceiris/actions-gh-pages@v3
+      if: github.ref == 'refs/heads/main'
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./
+```
+
+### Package.json for Build Tools
+```json
+{
+  "name": "github-pages-site",
+  "version": "1.0.0",
+  "description": "Static website for GitHub Pages",
+  "scripts": {
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "clean-css-cli -o css/styles.min.css css/styles.css",
+    "build:js": "terser js/main.js -o js/main.min.js",
+    "serve": "python -m http.server 8000",
+    "validate": "html-validate *.html",
+    "lighthouse": "lighthouse http://localhost:8000 --output html --output-path ./lighthouse-report.html"
+  },
+  "devDependencies": {
+    "clean-css-cli": "^5.6.2",
+    "terser": "^5.16.1",
+    "html-validate": "^7.13.0",
+    "lighthouse": "^9.6.8"
+  }
+}
+```
+
+## Testing and Validation
+
+### HTML Validation
+```bash
+# Validate HTML files
+npx html-validate *.html
+
+# Check accessibility
+npx pa11y http://localhost:8000
+
+# Performance testing
+npx lighthouse http://localhost:8000 --output html
+```
+
+### Cross-browser Testing
+```javascript
+// Feature detection for better compatibility
+const features = {
+    intersectionObserver: 'IntersectionObserver' in window,
+    serviceWorker: 'serviceWorker' in navigator,
+    webp: function() {
+        const canvas = document.createElement('canvas');
+        return canvas.toDataURL('image/webp').indexOf('data:image/webp') === 0;
+    }(),
+    localStorage: function() {
+        try {
+            localStorage.setItem('test', 'test');
+            localStorage.removeItem('test');
+            return true;
+        } catch(e) {
+            return false;
+        }
+    }()
+};
+
+// Use features conditionally
+if (features.intersectionObserver) {
+    // Use Intersection Observer
+} else {
+    // Fallback for older browsers
+}
+```

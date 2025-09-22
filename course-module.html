@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Module - EduLearn</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <meta name="description" content="Continue your learning journey with interactive course modules, videos, and quizzes.">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">EduLearn</a>
+                <nav class="nav">
+                    <a href="index.html">Home</a>
+                    <a href="courses.html">Courses</a>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="login.html">Login</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Module Header -->
+    <section style="background: white; padding: 1rem 0; border-bottom: 1px solid #dee2e6;">
+        <div class="container">
+            <div class="d-flex justify-between align-center">
+                <div>
+                    <h1 id="module-title">Module Title</h1>
+                    <p id="module-progress">Step 1 of 4</p>
+                </div>
+                <div>
+                    <a href="dashboard.html" class="btn btn-secondary">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step Indicator -->
+    <section style="background: #f8f9fa; padding: 1rem 0;">
+        <div class="container">
+            <div class="step-indicator" id="step-indicator">
+                <!-- Step indicators will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Step Content -->
+    <section class="container" style="padding: 2rem 1rem;">
+        <div class="module-steps">
+            <h2 id="step-title">Step Title</h2>
+            <div id="step-content">
+                <!-- Step content will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <section style="background: white; padding: 1rem 0; border-top: 1px solid #dee2e6;">
+        <div class="container">
+            <div class="nav-buttons">
+                <button id="prev-btn" class="btn btn-secondary" style="display: none;">Previous</button>
+                <div></div>
+                <button id="next-btn" class="btn" style="display: none;">Next</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EduLearn. All rights reserved. | <a href="admin.html" style="color: white;">Admin Panel</a></p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

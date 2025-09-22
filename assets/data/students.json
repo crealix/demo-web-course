@@ -1,0 +1,439 @@
+{
+  "students": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "email": "john.doe@email.com",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
+      "enrolledCourses": [
+        {
+          "courseId": 1,
+          "courseTitle": "Web Development Fundamentals",
+          "progress": "In Progress",
+          "completedModules": 1,
+          "totalModules": 2,
+          "lastAccessed": "2024-01-15"
+        },
+        {
+          "courseId": 2,
+          "courseTitle": "JavaScript for Beginners",
+          "progress": "Not Started",
+          "completedModules": 0,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-10"
+        }
+      ],
+      "joinDate": "2024-01-01",
+      "level": "Beginner",
+      "totalCourses": 2,
+      "completedCourses": 0
+    },
+    {
+      "id": 2,
+      "name": "Jane Smith",
+      "email": "jane.smith@email.com",
+      "avatar": "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face",
+      "enrolledCourses": [
+        {
+          "courseId": 1,
+          "courseTitle": "Web Development Fundamentals",
+          "progress": "Completed",
+          "completedModules": 2,
+          "totalModules": 2,
+          "lastAccessed": "2024-01-20"
+        },
+        {
+          "courseId": 6,
+          "courseTitle": "CSS Styling Mastery",
+          "progress": "In Progress",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-18"
+        }
+      ],
+      "joinDate": "2023-12-15",
+      "level": "Intermediate",
+      "totalCourses": 2,
+      "completedCourses": 1
+    },
+    {
+      "id": 3,
+      "name": "Alex Reyes",
+      "email": "alex.reyes@email.com",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
+      "enrolledCourses": [
+        {
+          "courseId": 1,
+          "courseTitle": "Web Development Fundamentals",
+          "progress": "Not Started",
+          "completedModules": 0,
+          "totalModules": 2,
+          "lastAccessed": "2024-01-12"
+        },
+        {
+          "courseId": 7,
+          "courseTitle": "React Development",
+          "progress": "In Progress",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-19"
+        },
+        {
+          "courseId": 3,
+          "courseTitle": "Python Programming Basics",
+          "progress": "Completed",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-21"
+        }
+      ],
+      "joinDate": "2023-11-20",
+      "level": "Intermediate",
+      "totalCourses": 3,
+      "completedCourses": 1
+    },
+    {
+      "id": 4,
+      "name": "Maria Garcia",
+      "email": "maria.garcia@email.com",
+      "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
+      "enrolledCourses": [
+        {
+          "courseId": 2,
+          "courseTitle": "JavaScript for Beginners",
+          "progress": "Completed",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-16"
+        },
+        {
+          "courseId": 6,
+          "courseTitle": "CSS Styling Mastery",
+          "progress": "Completed",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-14"
+        }
+      ],
+      "joinDate": "2023-10-05",
+      "level": "Intermediate",
+      "totalCourses": 2,
+      "completedCourses": 2
+    },
+    {
+      "id": 5,
+      "name": "David Chen",
+      "email": "david.chen@email.com",
+      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face",
+      "enrolledCourses": [
+        {
+          "courseId": 7,
+          "courseTitle": "React Development",
+          "progress": "In Progress",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-17"
+        },
+        {
+          "courseId": 3,
+          "courseTitle": "Python Programming Basics",
+          "progress": "In Progress",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-13"
+        }
+      ],
+      "joinDate": "2023-09-12",
+      "level": "Intermediate",
+      "totalCourses": 2,
+      "completedCourses": 0
+    },
+    {
+      "id": 6,
+      "name": "Sarah Johnson",
+      "email": "sarah.johnson@email.com",
+      "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face",
+      "enrolledCourses": [
+        {
+          "courseId": 1,
+          "courseTitle": "Web Development Fundamentals",
+          "progress": "Completed",
+          "completedModules": 2,
+          "totalModules": 2,
+          "lastAccessed": "2024-01-08"
+        },
+        {
+          "courseId": 2,
+          "courseTitle": "JavaScript for Beginners",
+          "progress": "Completed",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-05"
+        },
+        {
+          "courseId": 6,
+          "courseTitle": "CSS Styling Mastery",
+          "progress": "Completed",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-02"
+        }
+      ],
+      "joinDate": "2023-08-20",
+      "level": "Advanced",
+      "totalCourses": 3,
+      "completedCourses": 3
+    },
+    {
+      "id": 7,
+      "name": "Michael Brown",
+      "email": "michael.brown@email.com",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
+      "enrolledCourses": [
+        {
+          "courseId": 3,
+          "courseTitle": "Python Programming Basics",
+          "progress": "Not Started",
+          "completedModules": 0,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-11"
+        }
+      ],
+      "joinDate": "2024-01-05",
+      "level": "Beginner",
+      "totalCourses": 1,
+      "completedCourses": 0
+    },
+    {
+      "id": 8,
+      "name": "Emily Davis",
+      "email": "emily.davis@email.com",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face",
+      "enrolledCourses": [
+        {
+          "courseId": 2,
+          "courseTitle": "JavaScript for Beginners",
+          "progress": "In Progress",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-19"
+        },
+        {
+          "courseId": 7,
+          "courseTitle": "React Development",
+          "progress": "Not Started",
+          "completedModules": 0,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-15"
+        }
+      ],
+      "joinDate": "2023-12-01",
+      "level": "Beginner",
+      "totalCourses": 2,
+      "completedCourses": 0
+    },
+    {
+      "id": 9,
+      "name": "Robert Wilson",
+      "email": "robert.wilson@email.com",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
+      "enrolledCourses": [
+        {
+          "courseId": 1,
+          "courseTitle": "Web Development Fundamentals",
+          "progress": "In Progress",
+          "completedModules": 1,
+          "totalModules": 2,
+          "lastAccessed": "2024-01-18"
+        },
+        {
+          "courseId": 6,
+          "courseTitle": "CSS Styling Mastery",
+          "progress": "Completed",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-12"
+        },
+        {
+          "courseId": 3,
+          "courseTitle": "Python Programming Basics",
+          "progress": "In Progress",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-16"
+        }
+      ],
+      "joinDate": "2023-11-05",
+      "level": "Intermediate",
+      "totalCourses": 3,
+      "completedCourses": 1
+    },
+    {
+      "id": 10,
+      "name": "Lisa Anderson",
+      "email": "lisa.anderson@email.com",
+      "avatar": "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=150&h=150&fit=crop&crop=face",
+      "enrolledCourses": [
+        {
+          "courseId": 7,
+          "courseTitle": "React Development",
+          "progress": "Completed",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-20"
+        }
+      ],
+      "joinDate": "2023-10-15",
+      "level": "Advanced",
+      "totalCourses": 1,
+      "completedCourses": 1
+    },
+    {
+      "id": 11,
+      "name": "James Rodriguez",
+      "email": "james.rodriguez@email.com",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
+      "enrolledCourses": [
+        {
+          "courseId": 11,
+          "courseTitle": "Machine Learning with Python",
+          "progress": "In Progress",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-22"
+        },
+        {
+          "courseId": 9,
+          "courseTitle": "Data Analysis with Python",
+          "progress": "Completed",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-20"
+        }
+      ],
+      "joinDate": "2023-09-01",
+      "level": "Advanced",
+      "totalCourses": 2,
+      "completedCourses": 1
+    },
+    {
+      "id": 12,
+      "name": "Amanda Taylor",
+      "email": "amanda.taylor@email.com",
+      "avatar": "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face",
+      "enrolledCourses": [
+        {
+          "courseId": 4,
+          "courseTitle": "Digital Marketing Essentials",
+          "progress": "Completed",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-18"
+        },
+        {
+          "courseId": 5,
+          "courseTitle": "Graphic Design Fundamentals",
+          "progress": "In Progress",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-21"
+        }
+      ],
+      "joinDate": "2023-08-10",
+      "level": "Intermediate",
+      "totalCourses": 2,
+      "completedCourses": 1
+    },
+    {
+      "id": 13,
+      "name": "Kevin Park",
+      "email": "kevin.park@email.com",
+      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face",
+      "enrolledCourses": [
+        {
+          "courseId": 8,
+          "courseTitle": "Node.js Backend Development",
+          "progress": "In Progress",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-19"
+        },
+        {
+          "courseId": 12,
+          "courseTitle": "Advanced React Patterns",
+          "progress": "Not Started",
+          "completedModules": 0,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-15"
+        }
+      ],
+      "joinDate": "2023-07-20",
+      "level": "Advanced",
+      "totalCourses": 2,
+      "completedCourses": 0
+    },
+    {
+      "id": 14,
+      "name": "Rachel Green",
+      "email": "rachel.green@email.com",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face",
+      "enrolledCourses": [
+        {
+          "courseId": 10,
+          "courseTitle": "UI/UX Design Principles",
+          "progress": "Completed",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-17"
+        },
+        {
+          "courseId": 5,
+          "courseTitle": "Graphic Design Fundamentals",
+          "progress": "Completed",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-14"
+        }
+      ],
+      "joinDate": "2023-06-15",
+      "level": "Advanced",
+      "totalCourses": 2,
+      "completedCourses": 2
+    },
+    {
+      "id": 15,
+      "name": "Tom Wilson",
+      "email": "tom.wilson@email.com",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
+      "enrolledCourses": [
+        {
+          "courseId": 13,
+          "courseTitle": "Cloud Architecture & DevOps",
+          "progress": "In Progress",
+          "completedModules": 1,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-21"
+        },
+        {
+          "courseId": 15,
+          "courseTitle": "Microservices Architecture",
+          "progress": "Not Started",
+          "completedModules": 0,
+          "totalModules": 1,
+          "lastAccessed": "2024-01-18"
+        }
+      ],
+      "joinDate": "2023-05-30",
+      "level": "Advanced",
+      "totalCourses": 2,
+      "completedCourses": 0
+    }
+  ],
+  "statistics": {
+    "totalStudents": 15,
+    "totalCourses": 15,
+    "completionRate": 68,
+    "activeStudents": 12,
+    "totalEnrollments": 35
+  }
+}

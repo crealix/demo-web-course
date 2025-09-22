@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - EduLearn</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <meta name="description" content="Sign in to your EduLearn account to access your courses and continue learning.">
+    <style>
+        .auth-container {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .auth-card {
+            max-width: 400px;
+            width: 100%;
+        }
+        .tab-container {
+            display: flex;
+            border-bottom: 1px solid #dee2e6;
+            margin-bottom: 2rem;
+        }
+        .tab {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        .tab.active {
+            border-bottom-color: #667eea;
+            color: #667eea;
+            font-weight: 600;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">EduLearn</a>
+                <nav class="nav">
+                    <a href="index.html">Home</a>
+                    <a href="courses.html">Courses</a>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="login.html">Login</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Auth Section -->
+    <section class="auth-container">
+        <div class="container">
+            <div class="auth-card">
+                <div class="card">
+                    <div class="card-header text-center">
+                        <h2>Welcome to EduLearn</h2>
+                    </div>
+                    <div class="card-body">
+                        <!-- Tab Navigation -->
+                        <div class="tab-container">
+                            <button class="tab active" id="login-tab" onclick="showTab('login')">Login</button>
+                            <button class="tab" id="register-tab" onclick="showTab('register')">Register</button>
+                        </div>
+
+                        <!-- Login Form -->
+                        <div id="login-content" class="tab-content active">
+                            <form id="login-form">
+                                <div class="form-group">
+                                    <label for="login-email" class="form-label">Email</label>
+                                    <input type="email" id="login-email" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="login-password" class="form-label">Password</label>
+                                    <input type="password" id="login-password" class="form-control" required>
+                                </div>
+                                <button type="submit" class="btn w-100">Login</button>
+                            </form>
+                            <div class="text-center mt-3">
+                                <a href="#" style="color: #667eea;">Forgot Password?</a>
+                            </div>
+                        </div>
+
+                        <!-- Register Form -->
+                        <div id="register-content" class="tab-content">
+                            <form id="register-form">
+                                <div class="form-group">
+                                    <label for="register-name" class="form-label">Full Name</label>
+                                    <input type="text" id="register-name" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="register-email" class="form-label">Email</label>
+                                    <input type="email" id="register-email" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="register-password" class="form-label">Password</label>
+                                    <input type="password" id="register-password" class="form-control" required>
+                                </div>
+                                <button type="submit" class="btn w-100">Register</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EduLearn. All rights reserved. | <a href="admin.html" style="color: white;">Admin Panel</a></p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
